@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+state.db
+state.db-shm
+state.db-wal
+*.sqlite*
+.DS_Store
