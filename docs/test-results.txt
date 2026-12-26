@@ -1,0 +1,34 @@
+StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead (test still succeeded).
+test_audit_database_append_only (test_sentinel.ApiTests.test_audit_database_append_only) ... ok
+test_confirm_required (test_sentinel.ApiTests.test_confirm_required) ... ok
+test_cross_run_proposal (test_sentinel.ApiTests.test_cross_run_proposal) ... ok
+test_csrf (test_sentinel.ApiTests.test_csrf) ... ok
+test_duplicate_pending_concurrent (test_sentinel.ApiTests.test_duplicate_pending_concurrent) ... ok
+test_export_after_review_preserves_original (test_sentinel.ApiTests.test_export_after_review_preserves_original) ... ok
+test_guest_cannot_read_and_index_works (test_sentinel.ApiTests.test_guest_cannot_read_and_index_works) ... ok
+test_import_mixed_xlsx_csv_then_export (test_sentinel.ApiTests.test_import_mixed_xlsx_csv_then_export) ... ok
+test_invalid_import_atomic (test_sentinel.ApiTests.test_invalid_import_atomic) ... ok
+test_maker_checker_end_to_end (test_sentinel.ApiTests.test_maker_checker_end_to_end) ... ok
+test_rejection_does_not_change (test_sentinel.ApiTests.test_rejection_does_not_change) ... ok
+test_restart_persistence (test_sentinel.ApiTests.test_restart_persistence) ... ok
+test_reviewer_cannot_propose (test_sentinel.ApiTests.test_reviewer_cannot_propose) ... ok
+test_same_actor_store_rejects (test_sentinel.ApiTests.test_same_actor_store_rejects) ... ok
+test_duplicate_master_invalid (test_sentinel.DomainTests.test_duplicate_master_invalid) ... ok
+test_empty (test_sentinel.DomainTests.test_empty) ... ok
+test_exact_counts (test_sentinel.DomainTests.test_exact_counts) ... ok
+test_exact_header (test_sentinel.DomainTests.test_exact_header) ... ok
+test_future_event_ignored (test_sentinel.DomainTests.test_future_event_ignored) ... ok
+test_invalid_dates_and_numeric_values (test_sentinel.DomainTests.test_invalid_dates_and_numeric_values) ... ok
+test_invalid_rehire (test_sentinel.DomainTests.test_invalid_rehire) ... ok
+test_period_mismatch (test_sentinel.DomainTests.test_period_mismatch) ... ok
+test_rehire_once (test_sentinel.DomainTests.test_rehire_once) ... ok
+test_sample_exit_and_amount (test_sentinel.DomainTests.test_sample_exit_and_amount) ... ok
+test_transfer_preserves_active_count (test_sentinel.DomainTests.test_transfer_preserves_active_count) ... ok
+test_unknown_employee (test_sentinel.DomainTests.test_unknown_employee) ... ok
+test_xlsx (test_sentinel.DomainTests.test_xlsx) ... ok
+test_xlsx_formula_rejected (test_sentinel.DomainTests.test_xlsx_formula_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 54.579s
+
+OK
