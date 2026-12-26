@@ -11,7 +11,15 @@ Payroll teams receive employee, attendance, leave, payroll and effective-dated j
 
 All employee names, payment references, records and amounts in this repository are fictional. This is a demonstration, not an employer project, payroll authorization tool, legal compliance engine or production HRIS.
 
-## Reproduce the demo
+## No-install guest walkthrough
+
+**[Download or open the standalone guest demo](docs/guest-demo.html).** If your browser displays GitHub source instead of the page, download the HTML and open the file directly — no app server, package installation, database or credentials needed.
+
+This static walkthrough uses the exact committed synthetic backend evidence to simulate the analyst proposal and different reviewer decision for EMP10452, including the observed 122 → 121 result, before/after row and an in-memory audit sequence. It does not accept free-text or files, contact a backend, persist data, rerun all 5,000 records or perform real payroll actions. Use the local app below to exercise actual imports, transactional persistence and ZIP exports.
+
+Guest acceptance: **11/11** automated checks passed, including browser-script state transitions, exact source evidence, approve/reject/reset and a dependency-free DOM contract harness; full browser visual testing is separate. See [guest test results](docs/guest-test-results.txt). Run: `node --test tests/test_guest_demo.cjs`. After regenerating backend evidence, run `python scripts/sync_guest_fixture.py` and rerun the tests.
+
+## Reproduce the full local demo
 
 **Python 3.12** (tested), no cloud account, keys or external services. Install the listed packages, then launch locally:
 
