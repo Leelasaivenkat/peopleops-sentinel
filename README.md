@@ -13,7 +13,7 @@ All employee names, payment references, records and amounts in this repository a
 
 ## No-install guest walkthrough
 
-**[Download or open the standalone guest demo](docs/guest-demo.html).** If your browser displays GitHub source instead of the page, download the HTML and open the file directly — no app server, package installation, database or credentials needed.
+**[Open the hosted guest demo](https://leelasaivenkat.github.io/peopleops-sentinel/guest-demo.html) · [Download HTML](docs/guest-demo.html).** If your browser displays GitHub source instead of the page, download the HTML and open the file directly — no app server, package installation, database or credentials needed.
 
 This static walkthrough uses the exact committed synthetic backend evidence to simulate the analyst proposal and different reviewer decision for EMP10452, including the observed 122 → 121 result, before/after row and an in-memory audit sequence. It does not accept free-text or files, contact a backend, persist data, rerun all 5,000 records or perform real payroll actions. Use the local app below to exercise actual imports, transactional persistence and ZIP exports.
 
@@ -40,7 +40,7 @@ Open **http://127.0.0.1:8000/**. Select **Load December demo**. You can also dow
 4. Switch identity to **Dev · Reviewer**, open Review desk, write an independent reason and approve. The count becomes 121; the inactive control drops 8 → 7. The payroll line is excluded, not erased.
 5. Open Audit trail, inspect actor, time, old/new and reason. Export the ZIP. Read `manifest.json`, the original unchanged inputs, reviewed payroll, audit and remaining flags. No payment is generated.
 
-See [walkthrough and interview guide](docs/demo-and-interview.md), [data dictionary](docs/data-dictionary.md), [architecture and acceptance criteria](docs/architecture.md), [automated validation](docs/test-results.txt), [HTTP smoke](docs/http-smoke.txt), and [computed audit evidence](docs/seeded-evidence.json).
+See [data dictionary](docs/data-dictionary.md), [architecture and acceptance criteria](docs/architecture.md), [automated validation](docs/test-results.txt), [HTTP smoke](docs/http-smoke.txt), and [computed audit evidence](docs/seeded-evidence.json).
 
 ## What the synthetic analysis actually shows
 
@@ -101,4 +101,4 @@ python scripts/generate_fixture.py
 
 ## Development and contribution
 
-This is an AI-assisted portfolio implementation created from an explicitly specified case study for Leela Sai Venkat Vamupalli. It is newly developed demonstration work, not claimed historical job experience. The repository records the design, test results, synthetic-data provenance and known limitations so the portfolio owner can study, reproduce and accurately explain the work. The owner should use the walkthrough, independently run the tests and experiment with the review path before an interview. Do not present skills not demonstrated here as personal expertise.
+This is an AI-assisted portfolio implementation created from an explicitly specified case study for Leela Sai Venkat Vamupalli. It is newly developed demonstration work, not claimed historical job experience. The owner supplied the portfolio brief and priorities. AI assistance produced substantial implementation and tests. Independently completed technical work is not yet documented; the repository provides reproducible demonstrations, source and validation evidence.
