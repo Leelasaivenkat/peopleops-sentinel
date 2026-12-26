@@ -103,3 +103,49 @@ test('UI rejection route keeps 122 and allows controlled reopen',()=>{
  assert.equal(d.flags.textContent,'122');assert.equal(d.resultTitle.textContent,'Rejected; the original remains');assert.equal(d.again.hidden,false);
  d.again.trigger('click');assert.equal(d.analystPanel.hidden,false);assert.equal(d.propose.disabled,true);
 });
+test('all four embedded scenarios match independently computed evidence and source hashes',()=>{
+ assert.deepEqual(Object.keys(embedded.scenarios),['inactive_employee','attendance_mismatch','approved_leave_deducted','salary_mismatch']);
+ for(const [code,fixture] of Object.entries(embedded.scenarios)){
+  assert.equal(fixture.inspected_flag.code,code);
+  assert.equal(fixture.before.flags,122);
+  assert.equal(fixture.pending_proposal_flags,122);
+  assert.equal(fixture.after.flags,121);
+  assert.equal(fixture.after.counts[code],fixture.before.counts[code]-1);
+  assert.equal(fixture.revision,1);
+  assert.deepEqual(fixture.export_manifest.source_files,expected.export_manifest.source_files);
+  assert.equal(fixture.after.payroll_lines,code==='inactive_employee'?5011:5012);
+  assert.equal(fixture.audit[1].new_value,fixture.inspected_flag.suggested);
+  assert.notEqual(fixture.audit[1].actor,fixture.audit[2].actor);
+ }
+});
+test('actual UI completes every case, correct values and counts, then resets on switch',()=>{
+ const d=guestDOM();
+ for(const [key,f] of Object.entries(embedded.scenarios)){
+  interaction(d,'scenarioPicker',key);
+  assert.equal(d.flags.textContent,'122');assert.equal(d.lines.textContent,'5,012');assert.equal(d.audit.children.length,1);
+  assert.equal(d.evidencePanel.hidden,true);assert.equal(d.reviewPanel.hidden,true);assert.equal(d.approve.disabled,true);
+  d.approve.trigger('click');assert.equal(d.flags.textContent,'122'); // direct stale click must not approve
+  d.inspect.trigger('click');assert.equal(d.lineId.textContent,f.inspected_flag.line_id);
+  assert.equal(d.caseSummary.textContent,f.inspected_flag.explanation);
+  assert.equal(d.analystVerifiedOption.textContent,f.verification_reason);
+  if(key==='attendance_mismatch'||key==='approved_leave_deducted'){
+   assert.equal(d.oldValue.textContent,'1');assert.equal(d.newValue.textContent,'0');
+  }
+  if(key==='salary_mismatch'){
+   const money=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+   assert.equal(d.oldValue.textContent,money.format(Number(f.inspected_flag.old)/100));
+   assert.equal(d.newValue.textContent,money.format(Number(f.inspected_flag.suggested)/100));
+  }
+  interaction(d,'analystReason','verified');checkbox(d,'analystCheck');d.propose.trigger('click');
+  assert.equal(d.flags.textContent,'122');interaction(d,'reviewReason','verified');checkbox(d,'reviewCheck');d.approve.trigger('click');
+  assert.equal(d.flags.textContent,'121');assert.equal(d.lines.textContent,new Intl.NumberFormat('en-IN').format(f.after.payroll_lines));assert.equal(d.audit.children.length,3);
+ }
+ d.reset.trigger('click');assert.equal(d.flags.textContent,'122');assert.equal(d.audit.children.length,1);
+ assert.equal(d.caseEmployee.textContent,embedded.scenarios.salary_mismatch.inspected_flag.employee_id);
+});
+test('switching a pending proposal clears review state and checked confirmation',()=>{
+ const d=guestDOM();d.inspect.trigger('click');interaction(d,'analystReason','verified');checkbox(d,'analystCheck');d.propose.trigger('click');
+ interaction(d,'reviewReason','verified');checkbox(d,'reviewCheck');assert.equal(d.approve.disabled,false);
+ interaction(d,'scenarioPicker','attendance_mismatch');assert.equal(d.reviewCheck.checked,false);assert.equal(d.reviewReason.value,'');assert.equal(d.approve.disabled,true);
+ d.approve.trigger('click');assert.equal(d.flags.textContent,'122');assert.equal(d.audit.children.length,1);
+});

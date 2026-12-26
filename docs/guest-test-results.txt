@@ -1,19 +1,22 @@
-✔ embedded fixture byte content resolves to exactly the committed computed evidence (3.875085ms)
-✔ initial metrics match all source counts and 122 exception flags (4.069237ms)
-✔ proposal requires prior inspection, fixed reason, evidence confirmation (2.809375ms)
-✔ pending proposal never changes counts or inclusion; no repeat proposal (2.465492ms)
-✔ review cannot precede proposal or use an unmatched reason (2.805949ms)
-✔ independent simulated approval shows exact backend result 122→121 (3.093986ms)
-✔ rejection and reopen preserve original, and later independent approval works (4.087161ms)
-✔ reset restores exact original state and clears simulated audit (5.209436ms)
-✔ no external scripts, links, uploads, free text, network APIs or persistence (1.529956ms)
-✔ UI DOM contract performs full click path and rerenders counts, evidence and audit (67.579808ms)
-✔ UI rejection route keeps 122 and allows controlled reopen (4.100526ms)
-ℹ tests 11
+✔ embedded fixture byte content resolves to exactly the committed computed evidence (4.155926ms)
+✔ initial metrics match all source counts and 122 exception flags (4.057321ms)
+✔ proposal requires prior inspection, fixed reason, evidence confirmation (3.440016ms)
+✔ pending proposal never changes counts or inclusion; no repeat proposal (4.295547ms)
+✔ review cannot precede proposal or use an unmatched reason (3.586312ms)
+✔ independent simulated approval shows exact backend result 122→121 (7.253779ms)
+✔ rejection and reopen preserve original, and later independent approval works (2.983071ms)
+✔ reset restores exact original state and clears simulated audit (5.817397ms)
+✔ no external scripts, links, uploads, free text, network APIs or persistence (6.602281ms)
+✔ UI DOM contract performs full click path and rerenders counts, evidence and audit (64.047982ms)
+✔ UI rejection route keeps 122 and allows controlled reopen (16.253645ms)
+✔ all four embedded scenarios match independently computed evidence and source hashes (0.584122ms)
+✔ actual UI completes every case, correct values and counts, then resets on switch (7.86869ms)
+✔ switching a pending proposal clears review state and checked confirmation (4.643868ms)
+ℹ tests 14
 ℹ suites 0
-ℹ pass 11
+ℹ pass 14
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 499.648651
+ℹ duration_ms 445.273364
