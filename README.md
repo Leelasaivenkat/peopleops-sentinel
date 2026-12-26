@@ -15,9 +15,27 @@ All employee names, payment references, records and amounts in this repository a
 
 **[Open the hosted guest demo](https://leelasaivenkat.github.io/peopleops-sentinel/guest-demo.html) · [Download HTML](docs/guest-demo.html).** If your browser displays GitHub source instead of the page, download the HTML and open the file directly — no app server, package installation, database or credentials needed.
 
-This static walkthrough uses the exact committed synthetic backend evidence to simulate the analyst proposal and different reviewer decision for EMP10452, including the observed 122 → 121 result, before/after row and an in-memory audit sequence. It does not accept free-text or files, contact a backend, persist data, rerun all 5,000 records or perform real payroll actions. Use the local app below to exercise actual imports, transactional persistence and ZIP exports.
+This standalone guest walkthrough lets reviewers choose four independent synthetic reconciliation cases, each computed through the actual temporary SQLite Store proposal and distinct reviewer approval workflow. All begin with 122 exceptions; pending review leaves 122; approval closes the selected flag and leaves 121.
 
-Guest acceptance: **11/11** automated checks passed, including browser-script state transitions, exact source evidence, approve/reject/reset and a dependency-free DOM contract harness; full browser visual testing is separate. See [guest test results](docs/guest-test-results.txt). Run: `node --test tests/test_guest_demo.cjs`. After regenerating backend evidence, run `python scripts/sync_guest_fixture.py` and rerun the tests.
+| Scenario | Fictional employee | Source-backed change | Included payroll lines after approval |
+|---|---|---|---:|
+| Inactive employee | EMP10452 | Included 1 → 0 (only after fictional settlement verification) | 5,011 |
+| Attendance mismatch | EMP10001 | Unpaid days 1 → 0 | 5,012 |
+| Approved paid leave deducted | EMP10044 | Deducted paid-leave days 1 → 0 | 5,012 |
+| Salary mismatch | EMP10065 | ₹62,000 → ₹60,000 salary reference | 5,012 |
+
+Each case is independently initialized from the same original 5,000-person synthetic fixture. Changing cases clears the previous proposal, reviewer confirmation, approval and in-memory audit, rather than combining unrelated outcomes. The guest takes no free-text or files, makes no network calls, persists nothing, does not rerun the full reconciliation engine and performs no actual payroll actions. The evidenced salary reference is not proven financial loss. The runnable local app supports the complete seven-control reconciliation, transactional review, imports and ZIP exports.
+
+Guest acceptance: **14/14** automated JS contract tests passed, including all four scenario paths, exact embedded backend evidence, approval/rejection/reset and scenario switching. This is a dependency-free DOM contract, not a new visual browser test. See [guest test results](docs/guest-test-results.txt). Reproduce the computed evidence and refresh the offline demo:
+
+```sh
+python scripts/generate_evidence.py
+python scripts/sync_guest_fixture.py
+node --test tests/test_guest_demo.cjs
+python -m unittest discover -s tests -v
+```
+
+The evidence generator uses independent temporary databases. Audit timestamps are generated at execution time. Source tables and source hashes stay unchanged.
 
 ## Reproduce the full local demo
 
