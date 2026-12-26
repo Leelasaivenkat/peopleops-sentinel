@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Audit-ready payroll reconciliation and maker-checker workflow demo.">
+<title>PeopleOps Sentinel — Payroll control room</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
+<body><div class="layout">
+<aside class="sidebar">
+ <a class="brand" href="/" aria-label="PeopleOps Sentinel home"><span class="logo">S</span><span>PeopleOps <strong>Sentinel</strong><small>PAYROLL CONTROL ROOM</small></span></a>
+ <div class="label">WORKSPACE</div>
+ <nav aria-label="Workspace navigation">
+ <button class="nav active" data-view="overview">▦ <span>Overview</span></button>
+ <button class="nav" data-view="exceptions">◉ <span>Exception queue</span><b id="navFlags">—</b></button>
+ <button class="nav" data-view="review">✓ <span>Review desk</span><b id="navPending">—</b></button>
+ <button class="nav" data-view="audit">≡ <span>Audit trail</span></button>
+ <button class="nav" data-view="import">⊕ <span>Import run</span></button></nav>
+ <div class="sidebar-foot"><strong>Portfolio demonstration</strong><p>Fictional source records only. No live HRIS, bank or payroll integrations.</p><div class="status-dot">Local workspace</div></div>
+</aside>
+<main>
+<header class="topbar"><div><span class="eyebrow">CONTROL / MONTHLY RECONCILIATION</span><div id="runTitle" class="run-title">Select or create a run</div></div>
+<div class="header-actions"><label class="sr-only" for="runSelect">Select a run</label><select id="runSelect"><option value="">No runs</option></select><label class="sr-only" for="identity">Demo identity</label><select id="identity"><option value="analyst">Asha · Analyst</option><option value="reviewer">Dev · Reviewer</option></select><button class="btn secondary" id="exportBtn" disabled>↓ Export snapshot</button></div></header>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="welcome" class="welcome"><span class="eyebrow">GET STARTED</span><h1>Make payroll discrepancies reviewable.</h1><p>Import five structured files or start a reproducible, fictional 5,000-employee December run. Test an exception, propose a correction, switch to the reviewer and inspect the audit trail.</p><button class="btn primary" id="demoBtn">Load December demo →</button><button class="btn secondary" data-go="import">Import your fictional files</button></section>
+<section id="overview" class="view" hidden>
+ <div class="section-header"><div><span class="eyebrow">01 / RECONCILIATION OVERVIEW</span><h1>Payroll readiness</h1><p>Know which records require review before the run is handed to payroll.</p></div><button id="refreshBtn" class="btn secondary">↻ Rerun checks</button></div>
+ <div class="metrics">
+ <article class="metric"><p>Employee master</p><strong id="employeeMetric">—</strong><small>Unique employment records</small></article>
+ <article class="metric"><p>Active headcount</p><strong id="headcountMetric">—</strong><small>Effective at month end</small></article>
+ <article class="metric accent"><p>Open exception flags</p><strong id="flagsMetric">—</strong><small id="flagsSub">Review required</small></article>
+ <article class="metric"><p>Awaiting review</p><strong id="pendingMetric">—</strong><small>Maker-checker proposals</small></article></div>
+ <div class="two-columns">
+ <article class="card"><div class="card-head"><div><h2>Exception distribution</h2><p>Counts by control rule</p></div><span class="pill">LIVE RECHECK</span></div><div id="bars" class="bars"></div></article>
+ <article class="card"><div class="card-head"><div><h2>Review progress</h2><p>Against original import</p></div></div><div class="progress-box"><p id="progressText">0 / 122 cleared</p><progress id="progressBar" max="100" value="0"></progress><div class="legend"><span>■ Cleared</span><span>□ Open</span></div></div><div id="severity" class="severity"></div><div class="info">Totals are exception flags, not automatic pay adjustments. An analyst proposes; a different reviewer decides.</div></article>
+ </div>
+ <article class="card feature"><div><span class="eyebrow">GUIDED CASE / EMP10452</span><h2>Former employee, December payroll</h2><p>The fictional HR timeline records a 15 November exit. A December salary reference still shows ₹65,000. Check arrears or final settlement before proposing any exclusion.</p></div><button class="btn primary" id="sampleBtn">Inspect sample case →</button></article>
+ <article class="card"><div class="card-head"><div><h2>Source register</h2><p>Original inputs retained byte-for-byte with SHA-256 digests.</p></div></div><div class="table-scroll"><table><thead><tr><th>Input</th><th>File</th><th>Rows</th><th>SHA-256 (prefix)</th></tr></thead><tbody id="sources"></tbody></table></div></article>
+</section>
+<section id="exceptions" class="view" hidden>
+ <div class="section-header"><div><span class="eyebrow">02 / EXCEPTION QUEUE</span><h1>Investigate flagged records</h1><p>Open a finding to compare its current value with the source-backed suggestion.</p></div></div>
+ <article class="card"><div class="filters"><label>Search ID or rule<input id="search" placeholder="EMP10452" autocomplete="off"></label><label>Severity<select id="severityFilter"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option></select></label><label>Control rule<select id="ruleFilter"><option value="">All control rules</option></select></label></div>
+ <div id="queueCount" class="muted"></div><div class="table-scroll"><table><thead><tr><th>Employee / Line</th><th>Control</th><th>Severity</th><th>Current</th><th>Suggestion</th><th>Status</th><th>Action</th></tr></thead><tbody id="queue"></tbody></table></div></article>
+ <article id="detail" class="card detail" hidden tabindex="-1"><div class="card-head"><div><h2 id="detailTitle"></h2><p id="detailId"></p></div><span id="detailSeverity" class="pill"></span></div>
+ <div id="detailExplanation" class="info"></div><div class="evidence" id="detailEvidence"></div><div class="compare"><div><small>CURRENT</small><strong id="detailOld"></strong></div><div><small>SUGGESTED</small><strong id="detailNew"></strong></div></div>
+ <form id="proposalForm"><label>Evidence and verification rationale<textarea id="proposalReason" minlength="12" maxlength="500" required placeholder="I checked this against the approved source and confirmed…"></textarea></label><label class="check"><input type="checkbox" id="confirmed" required> I reviewed the source evidence, including final settlement or arrears where relevant.</label><button class="btn primary" type="submit" id="proposeBtn">Submit proposal for review</button></form>
+ <p id="proposalHint" class="muted"></p></article>
+</section>
+<section id="review" class="view" hidden>
+ <div class="section-header"><div><span class="eyebrow">03 / REVIEW DESK</span><h1>Check before approval</h1><p>The analyst cannot approve their own proposal. Switch to Dev to demonstrate separation of duties.</p></div></div>
+ <article class="card"><div id="reviewList"></div></article>
+</section>
+<section id="audit" class="view" hidden>
+ <div class="section-header"><div><span class="eyebrow">04 / AUDIT TRAIL</span><h1>Trace every decision</h1><p>Import, proposal and review events remain recorded with actor, time and rationale.</p></div></div>
+ <article class="card"><div class="table-scroll"><table><thead><tr><th>Time (UTC)</th><th>Event</th><th>Actor</th><th>Line / field</th><th>Old → new</th><th>Rationale</th></tr></thead><tbody id="auditRows"></tbody></table></div></article>
+</section>
+<section id="import" class="view" hidden>
+ <div class="section-header"><div><span class="eyebrow">05 / IMPORT</span><h1>Start a reconciliation run</h1><p>Use the exact schemas from the repository. CSV and one-sheet XLSX accepted; 8 MB each.</p></div><button class="btn secondary" id="anotherDemo">Load seeded demo</button></div>
+ <article class="card"><form id="importForm"><div class="filters"><label>Run name<input name="name" required maxlength="100" placeholder="January payroll review"></label><label>Period<input name="period" type="month" required value="2026-12"></label></div><div class="input-grid" id="fileInputs"></div><p class="info">Validate column names, unique IDs, periods and effective-dated job changes before creating a run. All inputs must be fictional.</p><button class="btn primary" type="submit">Validate & reconcile files</button></form></article>
+</section>
+<footer>PeopleOps Sentinel · Reconciliation prototype / Human-reviewed decisions · Not a payroll authorization system</footer>
+</main></div></body></html>
