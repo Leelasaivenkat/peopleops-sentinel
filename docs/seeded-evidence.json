@@ -1,5 +1,7 @@
 {
   "synthetic_only": true,
+  "label": "Inactive employee on payroll",
+  "verification_reason": "Verified fictional fixture contains no outstanding final settlement or arrears.",
   "before": {
     "period": "2026-12",
     "employees": 5000,
@@ -86,7 +88,7 @@
       "proposal_id": null,
       "action": "imported",
       "actor": "Asha · Analyst",
-      "timestamp": "2026-12-26T06:14:18.043+00:00",
+      "timestamp": "2026-12-26T20:24:56.018+00:00",
       "line_id": null,
       "field": null,
       "old_value": null,
@@ -99,7 +101,7 @@
       "proposal_id": 1,
       "action": "proposed",
       "actor": "Asha · Analyst",
-      "timestamp": "2026-12-26T06:14:18.515+00:00",
+      "timestamp": "2026-12-26T20:24:56.471+00:00",
       "line_id": "PAY00452",
       "field": "included",
       "old_value": "1",
@@ -112,19 +114,19 @@
       "proposal_id": 1,
       "action": "approved",
       "actor": "Dev · Reviewer",
-      "timestamp": "2026-12-26T06:14:18.809+00:00",
+      "timestamp": "2026-12-26T20:24:56.725+00:00",
       "line_id": "PAY00452",
       "field": "included",
       "old_value": "1",
       "new_value": "0",
-      "reason": "Independently verified the synthetic HR and payroll records."
+      "reason": "Independently verified the synthetic source records."
     }
   ],
   "export_manifest": {
     "run": 1,
     "version": 1,
     "period": "2026-12",
-    "generated_at": "2026-12-26T06:14:19.035+00:00",
+    "generated_at": "2026-12-26T20:24:56.978+00:00",
     "open_flags": 121,
     "pending_proposals": 0,
     "ready_for_human_final_review": false,
@@ -164,6 +166,669 @@
         "original_name": "payroll.csv",
         "records": 5012,
         "sha256": "186b3eb03b1243614ec4646005fad7226ee6f0050ad39fca595b9a74f4f04a41"
+      }
+    }
+  },
+  "scenarios": {
+    "inactive_employee": {
+      "synthetic_only": true,
+      "label": "Inactive employee on payroll",
+      "verification_reason": "Verified fictional fixture contains no outstanding final settlement or arrears.",
+      "before": {
+        "period": "2026-12",
+        "employees": 5000,
+        "headcount": 4992,
+        "payroll_lines": 5012,
+        "flags": 122,
+        "employees_flagged": 122,
+        "counts": {
+          "attendance_mismatch": 43,
+          "approved_leave_deducted": 21,
+          "salary_mismatch": 17,
+          "department_mismatch": 15,
+          "duplicate_employee_id": 12,
+          "inactive_employee": 8,
+          "missing_bank_details": 6
+        },
+        "included_salary_paise": 31059200000,
+        "severity_counts": {
+          "High": 64,
+          "Critical": 43,
+          "Medium": 15
+        }
+      },
+      "inspected_flag": {
+        "flag_id": "PAY00452:inactive_employee",
+        "line_id": "PAY00452",
+        "employee_id": "EMP10452",
+        "code": "inactive_employee",
+        "severity": "Critical",
+        "title": "Inactive employee included in payroll",
+        "field": "included",
+        "old": "1",
+        "suggested": "0",
+        "explanation": "Employee inactive by period end. Verify final settlement, arrears or correction with payroll before excluding this line.",
+        "evidence": {
+          "hr_status": "Inactive",
+          "hr_department": "Engineering",
+          "hr_salary_paise": "6500000",
+          "payroll_salary_paise": "6500000",
+          "attendance_unpaid_days": "0",
+          "approved_paid_leave_days": "2",
+          "included_payroll_lines": 1,
+          "job_events": [
+            {
+              "department": "",
+              "effective_date": "2026-11-15",
+              "employee_id": "EMP10452",
+              "event_id": "EVEXIT00451",
+              "event_type": "exit",
+              "monthly_salary_paise": ""
+            }
+          ]
+        }
+      },
+      "pending_proposal_flags": 122,
+      "after": {
+        "period": "2026-12",
+        "employees": 5000,
+        "headcount": 4992,
+        "payroll_lines": 5011,
+        "flags": 121,
+        "employees_flagged": 121,
+        "counts": {
+          "attendance_mismatch": 43,
+          "approved_leave_deducted": 21,
+          "salary_mismatch": 17,
+          "department_mismatch": 15,
+          "duplicate_employee_id": 12,
+          "inactive_employee": 7,
+          "missing_bank_details": 6
+        },
+        "included_salary_paise": 31052700000,
+        "severity_counts": {
+          "High": 64,
+          "Critical": 42,
+          "Medium": 15
+        }
+      },
+      "revision": 1,
+      "audit": [
+        {
+          "id": 1,
+          "run_id": 1,
+          "proposal_id": null,
+          "action": "imported",
+          "actor": "Asha · Analyst",
+          "timestamp": "2026-12-26T20:24:56.018+00:00",
+          "line_id": null,
+          "field": null,
+          "old_value": null,
+          "new_value": null,
+          "reason": "Validated five sources; original bytes preserved."
+        },
+        {
+          "id": 2,
+          "run_id": 1,
+          "proposal_id": 1,
+          "action": "proposed",
+          "actor": "Asha · Analyst",
+          "timestamp": "2026-12-26T20:24:56.471+00:00",
+          "line_id": "PAY00452",
+          "field": "included",
+          "old_value": "1",
+          "new_value": "0",
+          "reason": "Verified fictional fixture contains no outstanding final settlement or arrears."
+        },
+        {
+          "id": 3,
+          "run_id": 1,
+          "proposal_id": 1,
+          "action": "approved",
+          "actor": "Dev · Reviewer",
+          "timestamp": "2026-12-26T20:24:56.725+00:00",
+          "line_id": "PAY00452",
+          "field": "included",
+          "old_value": "1",
+          "new_value": "0",
+          "reason": "Independently verified the synthetic source records."
+        }
+      ],
+      "export_manifest": {
+        "run": 1,
+        "version": 1,
+        "period": "2026-12",
+        "generated_at": "2026-12-26T20:24:56.978+00:00",
+        "open_flags": 121,
+        "pending_proposals": 0,
+        "ready_for_human_final_review": false,
+        "warning": "Reconciliation snapshot, not a payment authorization or legally verified payroll. Excluded lines retained with included=0.",
+        "source_files": {
+          "attendance": {
+            "bytes": 95031,
+            "filename": "attendance.csv",
+            "original_name": "attendance.csv",
+            "records": 5000,
+            "sha256": "750bce0ef9a7a80afc5dea64dd065f4ba6ac45b3bfdd115d787b91b55f6d2cd8"
+          },
+          "employees": {
+            "bytes": 390076,
+            "filename": "employees.csv",
+            "original_name": "employees.csv",
+            "records": 5000,
+            "sha256": "930bb77d37d1f3c5bfadcd43ad89f318b83de992657813484c77d9068cd89ba0"
+          },
+          "job_changes": {
+            "bytes": 516,
+            "filename": "job_changes.csv",
+            "original_name": "job_changes.csv",
+            "records": 11,
+            "sha256": "c6b0423fcc6aff522fc781e2e4245432890ec9157c1a9b640bd40b753916db68"
+          },
+          "leave": {
+            "bytes": 95038,
+            "filename": "leave.csv",
+            "original_name": "leave.csv",
+            "records": 5000,
+            "sha256": "112c53b41ebac71850b62b25855e6842dc262b6871ef9a005d14b54b892bf17a"
+          },
+          "payroll": {
+            "bytes": 330946,
+            "filename": "payroll.csv",
+            "original_name": "payroll.csv",
+            "records": 5012,
+            "sha256": "186b3eb03b1243614ec4646005fad7226ee6f0050ad39fca595b9a74f4f04a41"
+          }
+        }
+      }
+    },
+    "attendance_mismatch": {
+      "synthetic_only": true,
+      "label": "Attendance mismatch",
+      "verification_reason": "Verified certified fictional attendance totals for the payroll period.",
+      "before": {
+        "period": "2026-12",
+        "employees": 5000,
+        "headcount": 4992,
+        "payroll_lines": 5012,
+        "flags": 122,
+        "employees_flagged": 122,
+        "counts": {
+          "attendance_mismatch": 43,
+          "approved_leave_deducted": 21,
+          "salary_mismatch": 17,
+          "department_mismatch": 15,
+          "duplicate_employee_id": 12,
+          "inactive_employee": 8,
+          "missing_bank_details": 6
+        },
+        "included_salary_paise": 31059200000,
+        "severity_counts": {
+          "High": 64,
+          "Critical": 43,
+          "Medium": 15
+        }
+      },
+      "inspected_flag": {
+        "flag_id": "PAY00001:attendance_mismatch",
+        "line_id": "PAY00001",
+        "employee_id": "EMP10001",
+        "code": "attendance_mismatch",
+        "severity": "High",
+        "title": "Unpaid attendance differs",
+        "field": "unpaid_days",
+        "old": "1",
+        "suggested": "0",
+        "explanation": "Compare approved attendance totals for this period.",
+        "evidence": {
+          "hr_status": "Active",
+          "hr_department": "Customer Success",
+          "hr_salary_paise": "4100000",
+          "payroll_salary_paise": "4100000",
+          "attendance_unpaid_days": "0",
+          "approved_paid_leave_days": "2",
+          "included_payroll_lines": 1,
+          "job_events": []
+        }
+      },
+      "pending_proposal_flags": 122,
+      "after": {
+        "period": "2026-12",
+        "employees": 5000,
+        "headcount": 4992,
+        "payroll_lines": 5012,
+        "flags": 121,
+        "employees_flagged": 121,
+        "counts": {
+          "attendance_mismatch": 42,
+          "approved_leave_deducted": 21,
+          "salary_mismatch": 17,
+          "department_mismatch": 15,
+          "duplicate_employee_id": 12,
+          "inactive_employee": 8,
+          "missing_bank_details": 6
+        },
+        "included_salary_paise": 31059200000,
+        "severity_counts": {
+          "High": 63,
+          "Critical": 43,
+          "Medium": 15
+        }
+      },
+      "revision": 1,
+      "audit": [
+        {
+          "id": 1,
+          "run_id": 1,
+          "proposal_id": null,
+          "action": "imported",
+          "actor": "Asha · Analyst",
+          "timestamp": "2026-12-26T20:24:57.577+00:00",
+          "line_id": null,
+          "field": null,
+          "old_value": null,
+          "new_value": null,
+          "reason": "Validated five sources; original bytes preserved."
+        },
+        {
+          "id": 2,
+          "run_id": 1,
+          "proposal_id": 1,
+          "action": "proposed",
+          "actor": "Asha · Analyst",
+          "timestamp": "2026-12-26T20:24:57.879+00:00",
+          "line_id": "PAY00001",
+          "field": "unpaid_days",
+          "old_value": "1",
+          "new_value": "0",
+          "reason": "Verified certified fictional attendance totals for the payroll period."
+        },
+        {
+          "id": 3,
+          "run_id": 1,
+          "proposal_id": 1,
+          "action": "approved",
+          "actor": "Dev · Reviewer",
+          "timestamp": "2026-12-26T20:24:58.102+00:00",
+          "line_id": "PAY00001",
+          "field": "unpaid_days",
+          "old_value": "1",
+          "new_value": "0",
+          "reason": "Independently verified the synthetic source records."
+        }
+      ],
+      "export_manifest": {
+        "run": 1,
+        "version": 1,
+        "period": "2026-12",
+        "generated_at": "2026-12-26T20:24:58.250+00:00",
+        "open_flags": 121,
+        "pending_proposals": 0,
+        "ready_for_human_final_review": false,
+        "warning": "Reconciliation snapshot, not a payment authorization or legally verified payroll. Excluded lines retained with included=0.",
+        "source_files": {
+          "attendance": {
+            "bytes": 95031,
+            "filename": "attendance.csv",
+            "original_name": "attendance.csv",
+            "records": 5000,
+            "sha256": "750bce0ef9a7a80afc5dea64dd065f4ba6ac45b3bfdd115d787b91b55f6d2cd8"
+          },
+          "employees": {
+            "bytes": 390076,
+            "filename": "employees.csv",
+            "original_name": "employees.csv",
+            "records": 5000,
+            "sha256": "930bb77d37d1f3c5bfadcd43ad89f318b83de992657813484c77d9068cd89ba0"
+          },
+          "job_changes": {
+            "bytes": 516,
+            "filename": "job_changes.csv",
+            "original_name": "job_changes.csv",
+            "records": 11,
+            "sha256": "c6b0423fcc6aff522fc781e2e4245432890ec9157c1a9b640bd40b753916db68"
+          },
+          "leave": {
+            "bytes": 95038,
+            "filename": "leave.csv",
+            "original_name": "leave.csv",
+            "records": 5000,
+            "sha256": "112c53b41ebac71850b62b25855e6842dc262b6871ef9a005d14b54b892bf17a"
+          },
+          "payroll": {
+            "bytes": 330946,
+            "filename": "payroll.csv",
+            "original_name": "payroll.csv",
+            "records": 5012,
+            "sha256": "186b3eb03b1243614ec4646005fad7226ee6f0050ad39fca595b9a74f4f04a41"
+          }
+        }
+      }
+    },
+    "approved_leave_deducted": {
+      "synthetic_only": true,
+      "label": "Approved paid leave deducted",
+      "verification_reason": "Verified approved paid leave and the fictional policy; no unpaid deduction is supported.",
+      "before": {
+        "period": "2026-12",
+        "employees": 5000,
+        "headcount": 4992,
+        "payroll_lines": 5012,
+        "flags": 122,
+        "employees_flagged": 122,
+        "counts": {
+          "attendance_mismatch": 43,
+          "approved_leave_deducted": 21,
+          "salary_mismatch": 17,
+          "department_mismatch": 15,
+          "duplicate_employee_id": 12,
+          "inactive_employee": 8,
+          "missing_bank_details": 6
+        },
+        "included_salary_paise": 31059200000,
+        "severity_counts": {
+          "High": 64,
+          "Critical": 43,
+          "Medium": 15
+        }
+      },
+      "inspected_flag": {
+        "flag_id": "PAY00044:approved_leave_deducted",
+        "line_id": "PAY00044",
+        "employee_id": "EMP10044",
+        "code": "approved_leave_deducted",
+        "severity": "High",
+        "title": "Approved paid leave deducted",
+        "field": "paid_leave_deducted_days",
+        "old": "1",
+        "suggested": "0",
+        "explanation": "Approved paid leave should not be treated as unpaid in this sample; verify leave policy.",
+        "evidence": {
+          "hr_status": "Active",
+          "hr_department": "People",
+          "hr_salary_paise": "8400000",
+          "payroll_salary_paise": "8400000",
+          "attendance_unpaid_days": "0",
+          "approved_paid_leave_days": "2",
+          "included_payroll_lines": 1,
+          "job_events": []
+        }
+      },
+      "pending_proposal_flags": 122,
+      "after": {
+        "period": "2026-12",
+        "employees": 5000,
+        "headcount": 4992,
+        "payroll_lines": 5012,
+        "flags": 121,
+        "employees_flagged": 121,
+        "counts": {
+          "attendance_mismatch": 43,
+          "approved_leave_deducted": 20,
+          "salary_mismatch": 17,
+          "department_mismatch": 15,
+          "duplicate_employee_id": 12,
+          "inactive_employee": 8,
+          "missing_bank_details": 6
+        },
+        "included_salary_paise": 31059200000,
+        "severity_counts": {
+          "High": 63,
+          "Critical": 43,
+          "Medium": 15
+        }
+      },
+      "revision": 1,
+      "audit": [
+        {
+          "id": 1,
+          "run_id": 1,
+          "proposal_id": null,
+          "action": "imported",
+          "actor": "Asha · Analyst",
+          "timestamp": "2026-12-26T20:24:58.816+00:00",
+          "line_id": null,
+          "field": null,
+          "old_value": null,
+          "new_value": null,
+          "reason": "Validated five sources; original bytes preserved."
+        },
+        {
+          "id": 2,
+          "run_id": 1,
+          "proposal_id": 1,
+          "action": "proposed",
+          "actor": "Asha · Analyst",
+          "timestamp": "2026-12-26T20:24:59.058+00:00",
+          "line_id": "PAY00044",
+          "field": "paid_leave_deducted_days",
+          "old_value": "1",
+          "new_value": "0",
+          "reason": "Verified approved paid leave and the fictional policy; no unpaid deduction is supported."
+        },
+        {
+          "id": 3,
+          "run_id": 1,
+          "proposal_id": 1,
+          "action": "approved",
+          "actor": "Dev · Reviewer",
+          "timestamp": "2026-12-26T20:24:59.317+00:00",
+          "line_id": "PAY00044",
+          "field": "paid_leave_deducted_days",
+          "old_value": "1",
+          "new_value": "0",
+          "reason": "Independently verified the synthetic source records."
+        }
+      ],
+      "export_manifest": {
+        "run": 1,
+        "version": 1,
+        "period": "2026-12",
+        "generated_at": "2026-12-26T20:24:59.532+00:00",
+        "open_flags": 121,
+        "pending_proposals": 0,
+        "ready_for_human_final_review": false,
+        "warning": "Reconciliation snapshot, not a payment authorization or legally verified payroll. Excluded lines retained with included=0.",
+        "source_files": {
+          "attendance": {
+            "bytes": 95031,
+            "filename": "attendance.csv",
+            "original_name": "attendance.csv",
+            "records": 5000,
+            "sha256": "750bce0ef9a7a80afc5dea64dd065f4ba6ac45b3bfdd115d787b91b55f6d2cd8"
+          },
+          "employees": {
+            "bytes": 390076,
+            "filename": "employees.csv",
+            "original_name": "employees.csv",
+            "records": 5000,
+            "sha256": "930bb77d37d1f3c5bfadcd43ad89f318b83de992657813484c77d9068cd89ba0"
+          },
+          "job_changes": {
+            "bytes": 516,
+            "filename": "job_changes.csv",
+            "original_name": "job_changes.csv",
+            "records": 11,
+            "sha256": "c6b0423fcc6aff522fc781e2e4245432890ec9157c1a9b640bd40b753916db68"
+          },
+          "leave": {
+            "bytes": 95038,
+            "filename": "leave.csv",
+            "original_name": "leave.csv",
+            "records": 5000,
+            "sha256": "112c53b41ebac71850b62b25855e6842dc262b6871ef9a005d14b54b892bf17a"
+          },
+          "payroll": {
+            "bytes": 330946,
+            "filename": "payroll.csv",
+            "original_name": "payroll.csv",
+            "records": 5012,
+            "sha256": "186b3eb03b1243614ec4646005fad7226ee6f0050ad39fca595b9a74f4f04a41"
+          }
+        }
+      }
+    },
+    "salary_mismatch": {
+      "synthetic_only": true,
+      "label": "Effective-dated salary mismatch",
+      "verification_reason": "Verified fictional effective-dated HR salary against the payroll reference.",
+      "before": {
+        "period": "2026-12",
+        "employees": 5000,
+        "headcount": 4992,
+        "payroll_lines": 5012,
+        "flags": 122,
+        "employees_flagged": 122,
+        "counts": {
+          "attendance_mismatch": 43,
+          "approved_leave_deducted": 21,
+          "salary_mismatch": 17,
+          "department_mismatch": 15,
+          "duplicate_employee_id": 12,
+          "inactive_employee": 8,
+          "missing_bank_details": 6
+        },
+        "included_salary_paise": 31059200000,
+        "severity_counts": {
+          "High": 64,
+          "Critical": 43,
+          "Medium": 15
+        }
+      },
+      "inspected_flag": {
+        "flag_id": "PAY00065:salary_mismatch",
+        "line_id": "PAY00065",
+        "employee_id": "EMP10065",
+        "code": "salary_mismatch",
+        "severity": "Critical",
+        "title": "Salary differs from effective HR record",
+        "field": "monthly_salary_paise",
+        "old": "6200000",
+        "suggested": "6000000",
+        "explanation": "Compare salary to effective-dated HR master and salary changes.",
+        "evidence": {
+          "hr_status": "Active",
+          "hr_department": "Operations",
+          "hr_salary_paise": "6000000",
+          "payroll_salary_paise": "6200000",
+          "attendance_unpaid_days": "0",
+          "approved_paid_leave_days": "2",
+          "included_payroll_lines": 1,
+          "job_events": []
+        }
+      },
+      "pending_proposal_flags": 122,
+      "after": {
+        "period": "2026-12",
+        "employees": 5000,
+        "headcount": 4992,
+        "payroll_lines": 5012,
+        "flags": 121,
+        "employees_flagged": 121,
+        "counts": {
+          "attendance_mismatch": 43,
+          "approved_leave_deducted": 21,
+          "salary_mismatch": 16,
+          "department_mismatch": 15,
+          "duplicate_employee_id": 12,
+          "inactive_employee": 8,
+          "missing_bank_details": 6
+        },
+        "included_salary_paise": 31059000000,
+        "severity_counts": {
+          "High": 64,
+          "Critical": 42,
+          "Medium": 15
+        }
+      },
+      "revision": 1,
+      "audit": [
+        {
+          "id": 1,
+          "run_id": 1,
+          "proposal_id": null,
+          "action": "imported",
+          "actor": "Asha · Analyst",
+          "timestamp": "2026-12-26T20:25:00.008+00:00",
+          "line_id": null,
+          "field": null,
+          "old_value": null,
+          "new_value": null,
+          "reason": "Validated five sources; original bytes preserved."
+        },
+        {
+          "id": 2,
+          "run_id": 1,
+          "proposal_id": 1,
+          "action": "proposed",
+          "actor": "Asha · Analyst",
+          "timestamp": "2026-12-26T20:25:00.248+00:00",
+          "line_id": "PAY00065",
+          "field": "monthly_salary_paise",
+          "old_value": "6200000",
+          "new_value": "6000000",
+          "reason": "Verified fictional effective-dated HR salary against the payroll reference."
+        },
+        {
+          "id": 3,
+          "run_id": 1,
+          "proposal_id": 1,
+          "action": "approved",
+          "actor": "Dev · Reviewer",
+          "timestamp": "2026-12-26T20:25:00.490+00:00",
+          "line_id": "PAY00065",
+          "field": "monthly_salary_paise",
+          "old_value": "6200000",
+          "new_value": "6000000",
+          "reason": "Independently verified the synthetic source records."
+        }
+      ],
+      "export_manifest": {
+        "run": 1,
+        "version": 1,
+        "period": "2026-12",
+        "generated_at": "2026-12-26T20:25:00.623+00:00",
+        "open_flags": 121,
+        "pending_proposals": 0,
+        "ready_for_human_final_review": false,
+        "warning": "Reconciliation snapshot, not a payment authorization or legally verified payroll. Excluded lines retained with included=0.",
+        "source_files": {
+          "attendance": {
+            "bytes": 95031,
+            "filename": "attendance.csv",
+            "original_name": "attendance.csv",
+            "records": 5000,
+            "sha256": "750bce0ef9a7a80afc5dea64dd065f4ba6ac45b3bfdd115d787b91b55f6d2cd8"
+          },
+          "employees": {
+            "bytes": 390076,
+            "filename": "employees.csv",
+            "original_name": "employees.csv",
+            "records": 5000,
+            "sha256": "930bb77d37d1f3c5bfadcd43ad89f318b83de992657813484c77d9068cd89ba0"
+          },
+          "job_changes": {
+            "bytes": 516,
+            "filename": "job_changes.csv",
+            "original_name": "job_changes.csv",
+            "records": 11,
+            "sha256": "c6b0423fcc6aff522fc781e2e4245432890ec9157c1a9b640bd40b753916db68"
+          },
+          "leave": {
+            "bytes": 95038,
+            "filename": "leave.csv",
+            "original_name": "leave.csv",
+            "records": 5000,
+            "sha256": "112c53b41ebac71850b62b25855e6842dc262b6871ef9a005d14b54b892bf17a"
+          },
+          "payroll": {
+            "bytes": 330946,
+            "filename": "payroll.csv",
+            "original_name": "payroll.csv",
+            "records": 5012,
+            "sha256": "186b3eb03b1243614ec4646005fad7226ee6f0050ad39fca595b9a74f4f04a41"
+          }
+        }
       }
     }
   }
