@@ -1,0 +1,19 @@
+✔ embedded fixture byte content resolves to exactly the committed computed evidence (3.875085ms)
+✔ initial metrics match all source counts and 122 exception flags (4.069237ms)
+✔ proposal requires prior inspection, fixed reason, evidence confirmation (2.809375ms)
+✔ pending proposal never changes counts or inclusion; no repeat proposal (2.465492ms)
+✔ review cannot precede proposal or use an unmatched reason (2.805949ms)
+✔ independent simulated approval shows exact backend result 122→121 (3.093986ms)
+✔ rejection and reopen preserve original, and later independent approval works (4.087161ms)
+✔ reset restores exact original state and clears simulated audit (5.209436ms)
+✔ no external scripts, links, uploads, free text, network APIs or persistence (1.529956ms)
+✔ UI DOM contract performs full click path and rerenders counts, evidence and audit (67.579808ms)
+✔ UI rejection route keeps 122 and allows controlled reopen (4.100526ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 499.648651
