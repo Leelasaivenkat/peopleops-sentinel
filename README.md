@@ -1,5 +1,7 @@
 # PeopleOps Sentinel
 
+**Actual workflow video:** [Watch the captioned terminal walkthrough (MP4)](docs/project-walkthrough.mp4) — Actual payroll reconciliation, maker/checker review and audit export. Recorded local interaction with synthetic data; no narration.
+
 **An auditable payroll reconciliation control room** · HR Operations / HRIS / People Analytics portfolio  
 *Reconcile five source files. Investigate exceptions. Separate the maker from the checker. Preserve the evidence.*
 
